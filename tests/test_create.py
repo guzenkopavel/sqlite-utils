@@ -1117,6 +1117,15 @@ def test_insert_all_single_column(fresh_db):
     assert table.pks == ["name"]
 
 
+@pytest.mark.parametrize("n", [0, 1, 2, 3, 10])
+def test_insert_all_with_missing_pk_does_not_error(fresh_db, n):
+    fresh_db.conn.execute("CREATE TABLE t (a TEXT, b INT, PRIMARY KEY (a, b))")
+    rows = [{"a": f"x{i}", "b": i} for i in range(n)]
+    # Should not raise KeyError regardless of number of rows
+    fresh_db.table("t").insert_all(rows, pk="missing_column", alter=True)
+    assert list(fresh_db["t"].rows) == rows
+
+
 @pytest.mark.parametrize("method_name", ("insert_all", "upsert_all"))
 def test_insert_all_analyze(fresh_db, method_name):
     table = fresh_db["table"]
