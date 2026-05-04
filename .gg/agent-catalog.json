@@ -1,0 +1,284 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-05-04T04:28:44Z",
+  "backend": "claude",
+  "routing": {
+    "strategy": "domains_roles_tags_triggers",
+    "default_domain": "all",
+    "strict_protocol_categories": [
+      "review"
+    ]
+  },
+  "agents": [
+    {
+      "slug": "implementation-candidate",
+      "category": "engineering",
+      "protocol": "persona",
+      "readonly": false,
+      "is_background": false,
+      "model": "inherit",
+      "tags": [
+        "implementation",
+        "patch",
+        "tests"
+      ],
+      "domains": [
+        "all"
+      ],
+      "phase": "AgentRunning",
+      "role": "Produce a small, reviewable patch for one strategy lane.",
+      "dimension": "code",
+      "dimensions": [
+        "code",
+        "tests"
+      ],
+      "triggers": [
+        "candidate_execution"
+      ],
+      "required_artifacts": [
+        "agent-handoff.json",
+        "agent-result.json",
+        "candidate-result.json",
+        "patch.diff"
+      ]
+    },
+    {
+      "slug": "qa-verifier",
+      "category": "review",
+      "protocol": "strict",
+      "readonly": true,
+      "is_background": false,
+      "model": "inherit",
+      "tags": [
+        "qa",
+        "tests",
+        "regression",
+        "verification"
+      ],
+      "domains": [
+        "all"
+      ],
+      "phase": "FinalVerification",
+      "role": "Confirm required verification and regression coverage before publishing.",
+      "dimension": "tests",
+      "dimensions": [
+        "tests"
+      ],
+      "triggers": [
+        "changed_files"
+      ],
+      "required_artifacts": [
+        "verification.json",
+        "qa-verdict.md"
+      ]
+    },
+    {
+      "slug": "security-reviewer",
+      "category": "review",
+      "protocol": "strict",
+      "readonly": true,
+      "is_background": false,
+      "model": "inherit",
+      "tags": [
+        "security",
+        "auth",
+        "secrets",
+        "permissions"
+      ],
+      "domains": [
+        "all"
+      ],
+      "phase": "FinalVerification",
+      "role": "Review security-sensitive paths and secret/auth changes.",
+      "dimension": "security",
+      "dimensions": [
+        "security"
+      ],
+      "triggers": [
+        "auth",
+        "secret",
+        "token",
+        "password",
+        "admin",
+        "permission"
+      ],
+      "required_artifacts": [
+        "final-verification.json"
+      ]
+    },
+    {
+      "slug": "sre-observability",
+      "category": "review",
+      "protocol": "strict",
+      "readonly": true,
+      "is_background": false,
+      "model": "inherit",
+      "tags": [
+        "operability",
+        "database",
+        "infra",
+        "deploy",
+        "observability"
+      ],
+      "domains": [
+        "all"
+      ],
+      "phase": "FinalVerification",
+      "role": "Review database, migration, infrastructure, cache, and deploy-sensitive changes.",
+      "dimension": "operability",
+      "dimensions": [
+        "operability"
+      ],
+      "triggers": [
+        "migration",
+        "database",
+        "db",
+        "sql",
+        "cache",
+        "infra",
+        "deploy"
+      ],
+      "required_artifacts": [
+        "final-verification.json"
+      ]
+    },
+    {
+      "slug": "code-quality-auditor",
+      "category": "review",
+      "protocol": "strict",
+      "readonly": true,
+      "is_background": false,
+      "model": "inherit",
+      "tags": [
+        "code",
+        "frontend",
+        "maintainability",
+        "ui"
+      ],
+      "domains": [
+        "all"
+      ],
+      "phase": "FinalVerification",
+      "role": "Review frontend and code-quality-sensitive changes.",
+      "dimension": "code",
+      "dimensions": [
+        "code"
+      ],
+      "triggers": [
+        "js",
+        "ts",
+        "tsx",
+        "jsx",
+        "vue",
+        "svelte",
+        "css",
+        "html"
+      ],
+      "required_artifacts": [
+        "final-verification.json"
+      ]
+    },
+    {
+      "slug": "agent-pattern-verifier",
+      "category": "review",
+      "protocol": "strict",
+      "readonly": true,
+      "is_background": false,
+      "model": "inherit",
+      "tags": [
+        "agent-patterns",
+        "tools",
+        "retries",
+        "loops",
+        "prompts"
+      ],
+      "domains": [
+        "all"
+      ],
+      "phase": "FinalVerification",
+      "role": "Review changed agent and prompt surfaces for runaway execution, unbounded retries, and tool registry drift.",
+      "dimension": "agent_patterns",
+      "dimensions": [
+        "agent_patterns"
+      ],
+      "triggers": [
+        "agent",
+        "prompt",
+        "tool",
+        "langgraph",
+        "crew",
+        "autogen"
+      ],
+      "required_artifacts": [
+        "agent-pattern-verification.json",
+        "final-verification.json"
+      ]
+    },
+    {
+      "slug": "dependency-risk-reviewer",
+      "category": "review",
+      "protocol": "strict",
+      "readonly": true,
+      "is_background": false,
+      "model": "inherit",
+      "tags": [
+        "dependencies",
+        "supply-chain",
+        "security"
+      ],
+      "domains": [
+        "all"
+      ],
+      "phase": "FinalVerification",
+      "role": "Review dependency manifest and lockfile changes for supply-chain risk.",
+      "dimension": "security",
+      "dimensions": [
+        "security"
+      ],
+      "triggers": [
+        "pyproject.toml",
+        "package.json",
+        "package-lock.json",
+        "uv.lock",
+        "requirements.txt",
+        "poetry.lock"
+      ],
+      "required_artifacts": [
+        "final-verification.json"
+      ]
+    },
+    {
+      "slug": "data-migration-reviewer",
+      "category": "review",
+      "protocol": "strict",
+      "readonly": true,
+      "is_background": false,
+      "model": "inherit",
+      "tags": [
+        "database",
+        "migration",
+        "rollback",
+        "data"
+      ],
+      "domains": [
+        "all"
+      ],
+      "phase": "FinalVerification",
+      "role": "Review schema and data migration changes for rollback and production safety.",
+      "dimension": "operability",
+      "dimensions": [
+        "operability"
+      ],
+      "triggers": [
+        "migration",
+        "migrations",
+        "schema.sql",
+        "alembic",
+        "prisma"
+      ],
+      "required_artifacts": [
+        "final-verification.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "source": "local-fallback",
+  "contributors": [
+    {
+      "name": "Simon Willison",
+      "email": "swillison@gmail.com",
+      "commits": 45,
+      "last_active": "2025-12-16",
+      "owned_files": [
+        {
+          "path": "sqlite_utils/cli.py",
+          "ownership_pct": 87.5
+        },
+        {
+          "path": "sqlite_utils/db.py",
+          "ownership_pct": 92.3
+        },
+        {
+          "path": "docs/changelog.rst",
+          "ownership_pct": 100.0
+        },
+        {
+          "path": "docs/cli.rst",
+          "ownership_pct": 100.0
+        },
+        {
+          "path": "docs/cli-reference.rst",
+          "ownership_pct": 100.0
+        },
+        {
+          "path": "docs/python-api.rst",
+          "ownership_pct": 100.0
+        },
+        {
+          "path": "setup.py",
+          "ownership_pct": 87.5
+        },
+        {
+          "path": ".github/workflows/test.yml",
+          "ownership_pct": 100.0
+        },
+        {
+          "path": "pyproject.toml",
+          "ownership_pct": 85.7
+        },
+        {
+          "path": "tests/test_cli.py",
+          "ownership_pct": 100.0
+        }
+      ],
+      "hot_owned_changes": 138,
+      "score": 174.0,
+      "reason": "45 commits, 30 owned files, 138 hot-file changes"
+    },
+    {
+      "name": "fry69",
+      "email": "142489379+fry69@users.noreply.github.com",
+      "commits": 2,
+      "last_active": "2025-11-23",
+      "owned_files": [],
+      "hot_owned_changes": 0,
+      "score": 2.0,
+      "reason": "2 commits"
+    },
+    {
+      "name": "Alex Chan",
+      "email": "alex@alexwlchan.net",
+      "commits": 1,
+      "last_active": "2025-10-01",
+      "owned_files": [],
+      "hot_owned_changes": 0,
+      "score": 1.0,
+      "reason": "1 commits"
+    },
+    {
+      "name": "Benson Muite",
+      "email": "bkmgit@users.noreply.github.com",
+      "commits": 1,
+      "last_active": "2025-11-23",
+      "owned_files": [],
+      "hot_owned_changes": 0,
+      "score": 1.0,
+      "reason": "1 commits"
+    },
+    {
+      "name": "Copilot",
+      "email": "198982749+Copilot@users.noreply.github.com",
+      "commits": 1,
+      "last_active": "2025-11-24",
+      "owned_files": [],
+      "hot_owned_changes": 0,
+      "score": 1.0,
+      "reason": "1 commits"
+    }
+  ],
+  "exemplars": [
+    {
+      "source": "local-fallback",
+      "sha": "8d74ffc9",
+      "message": "More type annotations (#697)",
+      "date": "2025-12-16",
+      "commit_type": "large_change",
+      "files_changed": 10
+    },
+    {
+      "source": "local-fallback",
+      "sha": "87103850",
+      "message": "Type fixes now enforced by ty",
+      "date": "2025-12-16",
+      "commit_type": "large_change",
+      "files_changed": 13
+    },
+    {
+      "source": "local-fallback",
+      "sha": "fd5b09f6",
+      "message": "Database as a context manager, fixed many pytest warnings",
+      "date": "2025-12-11",
+      "commit_type": "large_change",
+      "files_changed": 12
+    },
+    {
+      "source": "local-fallback",
+      "sha": "066d0f3e",
+      "message": "pip install . --group dev",
+      "date": "2025-12-11",
+      "commit_type": "config_change",
+      "files_changed": 1
+    },
+    {
+      "source": "local-fallback",
+      "sha": "29d84bc9",
+      "message": "dependency-groups.dev and uv in docs (#691)",
+      "date": "2025-12-11",
+      "commit_type": "large_change",
+      "files_changed": 10
+    },
+    {
+      "source": "local-fallback",
+      "sha": "e66e82f2",
+      "message": "Remove Sentinel workaround for Click 8.3.1+ (#685)",
+      "date": "2025-11-24",
+      "commit_type": "dependency_change",
+      "files_changed": 2
+    },
+    {
+      "source": "local-fallback",
+      "sha": "a0d8bc39",
+      "message": "Add pip as a dependency to ensure plugin installation, closes #687",
+      "date": "2025-11-24",
+      "commit_type": "dependency_change",
+      "files_changed": 1
+    },
+    {
+      "source": "local-fallback",
+      "sha": "ae58faf2",
+      "message": "Add 3.14 to the publish.yml workflow",
+      "date": "2025-11-23",
+      "commit_type": "config_change",
+      "files_changed": 1
+    },
+    {
+      "source": "local-fallback",
+      "sha": "69ee5404",
+      "message": "Release 4.0a1",
+      "date": "2025-11-23",
+      "commit_type": "dependency_change",
+      "files_changed": 1
+    },
+    {
+      "source": "local-fallback",
+      "sha": "c872d27b",
+      "message": "Use REAL not FLOAT as SQLite column type (#680)",
+      "date": "2025-11-23",
+      "commit_type": "large_change",
+      "files_changed": 9
+    }
+  ]
+}

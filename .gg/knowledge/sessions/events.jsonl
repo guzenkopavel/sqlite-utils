@@ -1,0 +1,3 @@
+{"event_type": "knowledge_rebuilt", "data": {"entities": 4, "facts": 65, "decisions": 4, "total_events": 0}, "timestamp": "2026-05-04T04:28:40.933485+00:00", "issue_number": null, "source": "compiler"}
+{"event_type": "init", "data": {"total_commits": 50, "contributors_count": 5, "top_level_dirs": ["docs", "sqlite_utils", "sqlite_utils.egg-info", "tests"], "is_monorepo": false, "primary_language": "Python", "package_manager": "pip"}, "timestamp": "2026-05-04T04:28:40.937636+00:00", "issue_number": null, "source": "gg init"}
+{"event_type": "issue_picked", "data": {"title": "Make .indexes compatible with older SQLite versions", "labels": []}, "timestamp": "2026-05-04T04:39:51.195443+00:00", "issue_number": 1, "source": "gg run"}

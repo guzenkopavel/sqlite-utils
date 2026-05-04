@@ -1,0 +1,1 @@
+{"event_type": "issue_picked", "data": {"title": "Make .indexes compatible with older SQLite versions", "labels": []}, "timestamp": "2026-05-04T04:39:51.195443+00:00", "issue_number": 1, "source": "gg run"}

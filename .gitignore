@@ -21,3 +21,10 @@ uv.lock
 tests/*.dylib
 tests/*.so
 tests/*.dll
+
+.gg/runs/
+.gg/runs-archive/
+.gg/objects/
+.gg/rate-limits.sqlite3*
+.gg-worktrees/
+.omx/

@@ -1,0 +1,11 @@
+agent_backend: codex
+git:
+  main_branch: main
+  owner: simonw
+  remote_url: https://github.com/simonw/sqlite-utils.git
+  repo: sqlite-utils
+platform: github
+project:
+  name: sqlite-utils
+  path: /Users/pavel/Desktop/projects/sqlite-utils
+version: 1
