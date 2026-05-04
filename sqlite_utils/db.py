@@ -3628,9 +3628,15 @@ class Table(Queryable):
                     if hash_id:
                         self.last_pk = row[hash_id]
                     elif isinstance(pk, str):
-                        self.last_pk = row[pk]
+                        if pk in row:
+                            self.last_pk = row[pk]
+                        else:
+                            self.last_pk = self.last_rowid
                     else:
-                        self.last_pk = tuple(row[p] for p in pk)
+                        try:
+                            self.last_pk = tuple(row[p] for p in pk)
+                        except KeyError:
+                            self.last_pk = self.last_rowid
                 else:
                     self.last_pk = self.last_rowid
             else:
