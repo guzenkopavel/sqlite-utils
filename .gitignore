@@ -28,3 +28,5 @@ tests/*.dll
 .gg/rate-limits.sqlite3*
 .gg-worktrees/
 .omx/
+
+openspec/

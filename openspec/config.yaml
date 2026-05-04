@@ -1,6 +1,0 @@
-project:
-  description: CLI tool and Python library for manipulating SQLite databases
-  name: sqlite-utils
-tools:
-- codex
-- claude
